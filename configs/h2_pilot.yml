@@ -1,0 +1,18 @@
+mode: single_cdr
+model:
+  checkpoint: ./trained_models/codesign_single.pt
+sampling:
+  seed: 2022
+  sample_structure: true
+  sample_sequence: true
+  cdrs: [H_CDR3]
+  num_samples: 20
+dataset:
+  test:
+    type: sabdab
+    summary_path: ./data/sabdab_summary_current.tsv
+    chothia_dir: ./data/all_structures/chothia
+    processed_dir: ./data/processed_temporal
+    split: test
+    split_mode: idlist
+    id_list_path: ./data/processed_temporal/h2_pilot_ids.csv
